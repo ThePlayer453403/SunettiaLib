@@ -1,6 +1,5 @@
 package util;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -27,9 +26,8 @@ public class PositionHelper {
         return null;
     }
 
-    public static List<LivingEntity> getLivingEntitiesNearBy(Level level, BlockPos pos, double range, boolean includePlayer, LivingEntity exclude) {
-        Vec3 center = Vec3.atCenterOf(pos);
-        AABB box = AABB.ofSize(center, range * 2, range * 2, range * 2);
+    public static List<LivingEntity> getLivingEntitiesNearBy(Level level, Vec3 pos, double range, boolean includePlayer, LivingEntity exclude) {
+        AABB box = AABB.ofSize(pos, range * 2, range * 2, range * 2);
         double rangeSq = range * range;
         return level.getEntitiesOfClass(
                 LivingEntity.class,
@@ -37,7 +35,7 @@ public class PositionHelper {
                 entity -> {
                     if (entity == exclude) return false;
                     if (!includePlayer && entity instanceof net.minecraft.world.entity.player.Player) return false;
-                    return entity.distanceToSqr(center) <= rangeSq;
+                    return entity.distanceToSqr(pos) <= rangeSq;
                 }
         );
     }
