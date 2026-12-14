@@ -1,4 +1,4 @@
-package com.sunsettia.client.util;
+package util;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -14,15 +14,15 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public class PositionHelper {
-    public static BlockPos getBlockLooking(Level level, Player player, double distance) {
+    public static Vec3 getBlockLooking(Level level, Player player, double distance) {
         return rayCast(level, player.getEyePosition(), player.getLookAngle(), player, distance);
     }
 
-    public static BlockPos rayCast(Level level, Vec3 position, Vec3 direction, Entity entity, double distance) {
+    public static Vec3 rayCast(Level level, Vec3 position, Vec3 direction, Entity entity, double distance) {
         ClipContext context = new ClipContext(position, position.add(direction.normalize().scale(distance)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity);
         BlockHitResult hitResult = level.clip(context);
         if (hitResult.getType() == HitResult.Type.BLOCK) {
-            return hitResult.getBlockPos().relative(hitResult.getDirection());
+            return hitResult.getLocation();
         }
         return null;
     }
